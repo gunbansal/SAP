@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP - Reports</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="sap-logo-small">
+                    <svg width="40" height="40" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" fill="#0070F2"/>
+                        <path d="M40 20L50 35H30L40 20Z" fill="white"/>
+                        <path d="M25 45L40 60L55 45H25Z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>SAP System Portal</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Welcome</span>
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark Theme">🌙</button>
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-main-wrapper">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/users"><span class="nav-icon">👥</span> Users</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/documents"><span class="nav-icon">📁</span> Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings"><span class="nav-icon">⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="/reports"><span class="nav-icon">📈</span> Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/search"><span class="nav-icon">🔎</span> Search</a>
+                </li>
+                <li class="nav-item" id="sessionsNavItem" style="display:none;">
+                    <a href="/sessions"><span class="nav-icon">👁️</span> Sessions</a>
+                </li>
+                <li class="nav-item" id="decoyLoginsNavItem" style="display:none;">
+                    <a href="/decoy-logins"><span class="nav-icon">🚨</span> Decoy Logins</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Reports & Analytics</h2>
+                <p class="breadcrumb">Home > Reports</p>
+            </div>
+            
+            <div class="page-actions">
+                <button class="primary-btn" id="generateReportBtn" type="button">📊 Generate New Report</button>
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option>All Reports</option>
+                        <option>User Reports</option>
+                        <option>System Reports</option>
+                        <option>Financial Reports</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>Last Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>User Activity Report</h4>
+                        <span class="report-badge">📈</span>
+                    </div>
+                    <div class="report-stats">
+                        <div class="stat-mini">
+                            <span class="stat-label">Events (24h)</span>
+                            <span class="stat-number" id="rptEvents24h">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-label">Active Users</span>
+                            <span class="stat-number" id="rptActiveUsers">0</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-btn" type="button" data-report-view="user-activity">View</button>
+                    </div>
+                    <p class="report-date">Generated: Live</p>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>Authentication Events</h4>
+                        <span class="report-badge">🔐</span>
+                    </div>
+                    <div class="report-stats">
+                        <div class="stat-mini">
+                            <span class="stat-label">Total Logins</span>
+                            <span class="stat-number" id="rptTotalLogins">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-label">Failed Logins</span>
+                            <span class="stat-number" id="rptFailedLogins">0</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-btn" type="button" data-report-view="auth-events">View</button>
+                    </div>
+                    <p class="report-date">Generated: Live</p>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>Document Upload Log</h4>
+                        <span class="report-badge">📥</span>
+                    </div>
+                    <div class="report-stats">
+                        <div class="stat-mini">
+                            <span class="stat-label">Total Documents</span>
+                            <span class="stat-number" id="rptUploadedDocs">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-label">Uploads (24h)</span>
+                            <span class="stat-number" id="rptUploads24h">0</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-btn" type="button" data-report-view="document-uploads">View</button>
+                    </div>
+                    <p class="report-date">Generated: Live</p>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>Document Usage</h4>
+                        <span class="report-badge">📁</span>
+                    </div>
+                    <div class="report-stats">
+                        <div class="stat-mini">
+                            <span class="stat-label">Total Documents</span>
+                            <span class="stat-number" id="rptDocuments">0</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-label">Storage Used</span>
+                            <span class="stat-number" id="rptStorage">0 B</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-btn" type="button" data-report-view="documents">View</button>
+                    </div>
+                    <p class="report-date">Generated: Live</p>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>System Performance</h4>
+                        <span class="report-badge">⚡</span>
+                    </div>
+                    <div class="report-stats">
+                        <div class="stat-mini">
+                            <span class="stat-label">Uptime</span>
+                            <span class="stat-number" id="rptUptime">0m</span>
+                        </div>
+                        <div class="stat-mini">
+                            <span class="stat-label">Database</span>
+                            <span class="stat-number" id="rptDb">OK</span>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button class="report-btn" type="button" data-report-view="user-activity">View</button>
+                    </div>
+                    <p class="report-date">Generated: Live</p>
+                </div>
+            </div>
+        </main>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP - Users</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="sap-logo-small">
+                    <svg width="40" height="40" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" fill="#0070F2"/>
+                        <path d="M40 20L50 35H30L40 20Z" fill="white"/>
+                        <path d="M25 45L40 60L55 45H25Z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>SAP System Portal</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Welcome</span>
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark Theme">🌙</button>
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-main-wrapper">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="/users"><span class="nav-icon">👥</span> Users</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/documents"><span class="nav-icon">📁</span> Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings"><span class="nav-icon">⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/reports"><span class="nav-icon">📈</span> Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/search"><span class="nav-icon">🔎</span> Search</a>
+                </li>
+                <li class="nav-item" id="sessionsNavItem" style="display:none;">
+                    <a href="/sessions"><span class="nav-icon">👁️</span> Sessions</a>
+                </li>
+                <li class="nav-item" id="decoyLoginsNavItem" style="display:none;">
+                    <a href="/decoy-logins"><span class="nav-icon">🚨</span> Decoy Logins</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>User Management</h2>
+                <p class="breadcrumb">Home > Users</p>
+            </div>
+            
+            <div class="page-actions">
+                <button class="primary-btn" id="addUserBtn" type="button">➕ Add New User</button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search users..." class="search-input" id="userSearchInput">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTbody"></tbody>
+                </table>
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn" id="usersPrevBtn" type="button">Previous</button>
+                <span class="page-info" id="usersPageInfo">Page 1</span>
+                <button class="page-btn" id="usersNextBtn" type="button">Next</button>
+            </div>
+        </main>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close" id="closeAddUserModal" type="button">&times;</button>
+            </div>
+            <form id="addUserForm" class="modal-form">
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="newEmail">Email</label>
+                    <input type="email" id="newEmail" name="email" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <input type="password" id="newPassword" name="password" placeholder="Enter password" required>
+                    <div id="passwordRequirements" style="margin-top: 8px; padding: 10px; background: #f5f5f5; border-radius: 4px; display: none;">
+                        <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">Password Requirements:</div>
+                        <div id="req-length" style="font-size: 12px; margin: 4px 0; color: #999;">✓ At least 8 characters</div>
+                        <div id="req-uppercase" style="font-size: 12px; margin: 4px 0; color: #999;">✓ At least 1 uppercase (A-Z)</div>
+                        <div id="req-lowercase" style="font-size: 12px; margin: 4px 0; color: #999;">✓ At least 1 lowercase (a-z)</div>
+                        <div id="req-number" style="font-size: 12px; margin: 4px 0; color: #999;">✓ At least 1 number (0-9)</div>
+                        <div id="req-special" style="font-size: 12px; margin: 4px 0; color: #999;">✓ At least 1 special character (!@#$ etc)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="newRole">Role</label>
+                    <select id="newRole" name="role">
+                        <option value="User">User</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="newStatus">Status</label>
+                    <select id="newStatus" name="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="modal-btn primary">Create User</button>
+                    <button type="button" class="modal-btn secondary" id="cancelAddUserModal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

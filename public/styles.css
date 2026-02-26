@@ -1,0 +1,444 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0070F2 0%, #0051D5 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-wrapper {
+    background: white;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sap-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.login-title {
+    text-align: center;
+    color: #0070F2;
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.login-form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    cursor: text;
+    pointer-events: auto;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0070F2;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 112, 242, 0.1);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #666;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #0070F2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #0051D5;
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    background: #0070F2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.login-button:hover {
+    background: #0051D5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 112, 242, 0.3);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error-message {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fee;
+    color: #c33;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #fcc;
+}
+
+.login-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.login-footer p {
+    margin: 5px 0;
+}
+
+.version {
+    color: #bbb;
+    font-size: 11px;
+}
+
+/* Loading animation */
+.button-loader {
+    display: inline-block;
+}
+
+.login-button.loading .button-text {
+    display: none;
+}
+
+.login-button.loading .button-loader {
+    display: inline-block;
+}
+
+/* Forgot password modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+    color: #0070F2;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.modal-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.modal-actions .login-button {
+    flex: 1;
+}
+
+.secondary-btn-modal {
+    padding: 14px 20px;
+    background: white;
+    color: #0070F2;
+    border: 1px solid #0070F2;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn-modal:hover {
+    background: #f0f7ff;
+}
+
+.forgot-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.forgot-message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+/* Responsive design */
+/* Tablet (768px and down) */
+@media (max-width: 768px) {
+    .login-container {
+        max-width: 500px;
+    }
+    
+    .login-wrapper {
+        padding: 35px 25px;
+    }
+    
+    .login-title {
+        font-size: 36px;
+    }
+    
+    .sap-logo svg {
+        width: 70px !important;
+        height: 70px !important;
+    }
+}
+
+/* Mobile (480px and down) */
+@media (max-width: 480px) {
+    .login-container {
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    .login-wrapper {
+        padding: 30px 20px;
+        border-radius: 12px;
+    }
+    
+    .sap-logo svg {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .login-title {
+        font-size: 32px;
+        margin-bottom: 3px;
+    }
+    
+    .login-subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+    
+    .login-form {
+        margin-top: 25px;
+    }
+    
+    .form-group {
+        margin-bottom: 16px;
+    }
+    
+    .form-group label {
+        font-size: 13px;
+    }
+    
+    .form-group input {
+        padding: 11px 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .checkbox-label {
+        font-size: 13px;
+    }
+    
+    .forgot-password {
+        font-size: 13px;
+    }
+    
+    .login-button {
+        padding: 12px 16px;
+        font-size: 15px;
+        border-radius: 6px;
+    }
+    
+    .button-text {
+        font-size: 15px;
+    }
+    
+    .login-footer {
+        margin-top: 25px;
+    }
+    
+    .login-footer p {
+        font-size: 12px;
+    }
+    
+    .version {
+        font-size: 11px !important;
+    }
+    
+    .modal-content {
+        width: 95%;
+        max-width: 90vw;
+    }
+    
+    .modal-content h3 {
+        font-size: 18px;
+    }
+    
+    .modal-description {
+        font-size: 13px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .login-button,
+    .secondary-btn-modal {
+        width: 100%;
+    }
+}
+
+/* Extra Small Mobile (360px and down) */
+@media (max-width: 360px) {
+    .login-container {
+        padding: 10px;
+    }
+    
+    .login-wrapper {
+        padding: 20px 15px;
+    }
+    
+    .sap-logo svg {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .login-title {
+        font-size: 28px;
+    }
+    
+    .form-group input {
+        padding: 10px 10px;
+        font-size: 15px;
+    }
+}

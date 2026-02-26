@@ -1,0 +1,33 @@
+# node_modules/
+# logs/
+# *.log
+# .DS_Store
+# .env
+
+# Node modules
+node_modules/
+
+# Environment variables (VERY IMPORTANT - contains DB password)
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Python virtual environments
+.venv/
+*.pyc
+__pycache__/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Docker volumes / data
+mysql-data/
+docker-data/
+
+# Build folders
+dist/
+build/

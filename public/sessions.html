@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP - Session Manager</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="sap-logo-small">
+                    <svg width="40" height="40" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" fill="#0070F2"/>
+                        <path d="M40 20L50 35H30L40 20Z" fill="white"/>
+                        <path d="M25 45L40 60L55 45H25Z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>SAP System Portal</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Welcome</span>
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark Theme">🌙</button>
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-main-wrapper">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/users"><span class="nav-icon">👥</span> Users</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/documents"><span class="nav-icon">📁</span> Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings"><span class="nav-icon">⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/reports"><span class="nav-icon">📈</span> Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/search"><span class="nav-icon">🔎</span> Search</a>
+                </li>
+                <li class="nav-item" id="sessionsNavItem" style="display:none;">
+                    <a href="/sessions"><span class="nav-icon">👁️</span> Sessions</a>
+                </li>
+                <li class="nav-item" id="decoyLoginsNavItem" style="display:none;">
+                    <a href="/decoy-logins"><span class="nav-icon">🚨</span> Decoy Logins</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Session Manager</h2>
+                <p class="breadcrumb">Home > Administration > Sessions</p>
+            </div>
+            
+            <div class="page-actions">
+                <button class="secondary-btn" id="refreshBtn" type="button">🔄 Refresh</button>
+            </div>
+            
+            <div class="section-card" style="margin-top: 20px;">
+                <h3>Active Sessions</h3>
+                <div style="overflow-x: auto;">
+                    <table class="table" id="sessionsTable" style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f5f5f5; font-weight: bold;">
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">User</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Browser</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Device</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">IP Address</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Login Time</th>
+                                <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Status</th>
+                                <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ddd;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessionsTableBody">
+                            <tr><td colspan="7" style="padding: 20px; text-align: center; color: #999;">Loading sessions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section-card" style="margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                <h4 style="margin-top: 0;">Session Manager Info</h4>
+                <p>This page shows all active sessions. You can:</p>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>View session details for all logged-in users</li>
+                    <li>Force logout users from other sessions</li>
+                    <li>Monitor device types and IP addresses</li>
+                    <li>Track session duration</li>
+                </ul>
+                <p style="color: #666; font-size: 13px;"><strong>Note:</strong> You cannot terminate your own session from this page.</p>
+            </div>
+        </main>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+    <script>
+        const PAGE = 'sessions';
+        
+        async function loadSessions() {
+            try {
+                const response = await apiJson('/api/admin/sessions');
+                
+                if (!response.success) {
+                    showToast(response.message || 'Failed to load sessions', 'error');
+                    return;
+                }
+                
+                const tbody = document.getElementById('sessionsTableBody');
+                tbody.innerHTML = '';
+                
+                const sessions = response.sessions || [];
+                
+                if (sessions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="padding: 20px; text-align: center; color: #999;">No active sessions</td></tr>';
+                    return;
+                }
+                
+                sessions.forEach(session => {
+                    const row = document.createElement('tr');
+                    row.style.borderBottom = '1px solid #eee';
+                    
+                    const loginTime = new Date(session.loginTime);
+                    const now = new Date();
+                    const durationMs = now - loginTime;
+                    const durationMinutes = Math.floor(durationMs / 60000);
+                    const durationHours = Math.floor(durationMinutes / 60);
+                    const duration = durationHours > 0 ? `${durationHours}h ${durationMinutes % 60}m` : `${durationMinutes}m`;
+                    
+                    row.innerHTML = `
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;"><strong>${session.username}</strong></td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">${session.browser}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">${session.device}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee; font-family: monospace; font-size: 12px;">${session.ip}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee; font-size: 13px;">${new Date(session.loginTime).toLocaleString()}</td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                            <span style="background: ${session.isCurrentSession ? '#4CAF50' : '#2196F3'}; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                ${session.isCurrentSession ? '✓ Current' : 'Active'}
+                            </span>
+                        </td>
+                        <td style="padding: 12px; border-bottom: 1px solid #eee; text-align: center;">
+                            ${session.isCurrentSession ? 
+                                '<span style="color: #999; font-size: 12px;">—</span>' :
+                                `<button class="icon-btn-small" onclick="terminateSession('${session.sessionId}', '${session.username}')" title="Force Logout">🚫</button>`
+                            }
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+            } catch (err) {
+                console.error('Error loading sessions:', err);
+                showToast('Error loading sessions: ' + err.message, 'error');
+            }
+        }
+        
+        async function terminateSession(sessionId, username) {
+            if (!confirm(`Force logout ${username}?`)) return;
+            
+            try {
+                const response = await apiJson(`/api/admin/sessions/${sessionId}`, { method: 'DELETE' });
+                
+                if (response.success) {
+                    showToast(`Session for ${username} terminated`);
+                    loadSessions();
+                } else {
+                    showToast(response.message || 'Failed to terminate session', 'error');
+                }
+            } catch (err) {
+                console.error('Error terminating session:', err);
+                showToast('Error terminating session: ' + err.message, 'error');
+            }
+        }
+        
+        document.getElementById('refreshBtn')?.addEventListener('click', loadSessions);
+        
+        // Initial load
+        loadSessions();
+        
+        // Refresh every 30 seconds
+        setInterval(loadSessions, 30000);
+    </script>
+</body>
+</html>

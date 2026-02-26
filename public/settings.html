@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP - Settings</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="sap-logo-small">
+                    <svg width="40" height="40" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" fill="#0070F2"/>
+                        <path d="M40 20L50 35H30L40 20Z" fill="white"/>
+                        <path d="M25 45L40 60L55 45H25Z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>SAP System Portal</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Welcome</span>
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark Theme">🌙</button>
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-main-wrapper">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/users"><span class="nav-icon">👥</span> Users</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/documents"><span class="nav-icon">📁</span> Documents</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="/settings"><span class="nav-icon">⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/reports"><span class="nav-icon">📈</span> Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/search"><span class="nav-icon">🔎</span> Search</a>
+                </li>
+                <li class="nav-item" id="sessionsNavItem" style="display:none;">
+                    <a href="/sessions"><span class="nav-icon">👁️</span> Sessions</a>
+                </li>
+                <li class="nav-item" id="decoyLoginsNavItem" style="display:none;">
+                    <a href="/decoy-logins"><span class="nav-icon">🚨</span> Decoy Logins</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>System Settings</h2>
+                <p class="breadcrumb">Home > Settings</p>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="settings-section">
+                    <h3>General Settings</h3>
+                    <div class="setting-item">
+                        <label>System Name</label>
+                        <input type="text" value="SAP Enterprise Portal" class="setting-input" name="system_name">
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Security Settings</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" name="strong_passwords"> Require Strong Passwords
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" name="session_timeout"> Enable Session Timeout
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Session Timeout (minutes)</label>
+                        <input type="number" value="30" class="setting-input" name="session_timeout_minutes">
+                    </div>
+                </div>
+                
+                
+                <div class="settings-section">
+                    <h3>Backup Settings</h3>
+                    <div class="setting-item">
+                        <label>Backup Frequency</label>
+                        <select class="setting-input" name="backup_frequency">
+                            <option>Daily</option>
+                            <option>Weekly</option>
+                            <option>Monthly</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" name="automatic_backups"> Automatic Backups
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Backup Location</label>
+                        <input type="text" value="/backups" class="setting-input" name="backup_location">
+                    </div>
+                    <div class="setting-item">
+                        <button class="primary-btn" id="createBackupBtn" type="button">📦 Create Backup Now</button>
+                        <button class="secondary-btn" id="viewBackupsBtn" type="button">📋 View Backups</button>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Storage Settings</h3>
+                    <div class="setting-item">
+                        <label>Max Upload Size (MB)</label>
+                        <input type="number" value="10" class="setting-input" name="max_upload_size_mb" min="1" max="1000">
+                    </div>
+                    <div class="setting-item">
+                        <label>Allowed File Types</label>
+                        <input type="text" value="pdf,doc,docx,xlsx,txt,jpg,png" class="setting-input" name="allowed_file_types" placeholder="comma-separated extensions">
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" name="auto_delete_old_files"> Auto Delete Files Older Than (days)
+                        </label>
+                        <input type="number" value="90" class="setting-input" name="auto_delete_days" min="1" max="365">
+                    </div>
+                </div>
+                
+
+            </div>
+            
+            <div class="settings-actions">
+                <button class="primary-btn" id="saveSettingsBtn" type="button">💾 Save Changes</button>
+                <button class="secondary-btn" id="resetSettingsBtn" type="button">🔄 Reset to Default</button>
+            </div>
+        </main>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+    <script>
+        (function() {
+            'use strict';
+
+            function loadSettings() {
+                try {
+                    const isDarkFromStorage = localStorage.getItem('dark-theme') === 'true';
+                    const darkThemeCheckbox = document.querySelector('[name="dark_theme"]');
+                    if (darkThemeCheckbox) {
+                        darkThemeCheckbox.checked = isDarkFromStorage;
+                    }
+                    
+                    if (isDarkFromStorage) {
+                        document.body.classList.add('dark-theme');
+                    }
+                    
+                    fetch('/api/settings', { credentials: 'include' }).then(res => res.json()).then(data => {
+                        if (!data.success) return;
+                        
+                        const settings = data.settings || {};
+                        for (const [key, value] of Object.entries(settings)) {
+                            const input = document.querySelector(`[name="${key}"]`);
+                            if (!input) continue;
+                            
+                            if (input.type === 'checkbox') {
+                                input.checked = value === 'true' || value === '1' || value === true;
+                            } else if (input.type === 'number') {
+                                input.value = Number(value);
+                            } else if (input.type === 'color') {
+                                input.value = value || input.value;
+                            } else {
+                                input.value = value;
+                            }
+                        }
+                        applyTheme(settings);
+                        updateSystemName(settings);
+                    }).catch(err => console.error('Failed to load settings:', err));
+                } catch (err) {
+                    console.error('Failed to load settings:', err);
+                }
+            }
+
+            function updateSystemName(settings) {
+                const systemName = settings.system_name || 'SAP System Portal';
+                const headerH1 = document.querySelector('.dashboard-header h1');
+                if (headerH1) {
+                    headerH1.textContent = systemName;
+                }
+            }
+
+            function applyTheme(settings) {
+                if (settings.dark_theme === 'true' || settings.dark_theme === true) {
+                    document.body.classList.add('dark-theme');
+                    localStorage.setItem('dark-theme', 'true');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    localStorage.setItem('dark-theme', 'false');
+                }
+                
+                if (settings.primary_color) {
+                    document.documentElement.style.setProperty('--primary-color', settings.primary_color);
+                }
+                if (settings.secondary_color) {
+                    document.documentElement.style.setProperty('--secondary-color', settings.secondary_color);
+                }
+            }
+
+            async function saveSettings() {
+                try {
+                    const formData = {};
+                    
+                    const inputs = document.querySelectorAll('.setting-input, [name]');
+                    inputs.forEach(input => {
+                        if (!input.name) return;
+                        
+                        if (input.type === 'checkbox') {
+                            formData[input.name] = input.checked ? 'true' : 'false';
+                        } else if (input.type === 'number') {
+                            formData[input.name] = String(input.value);
+                        } else {
+                            formData[input.name] = String(input.value);
+                        }
+                    });
+
+                    const res = await fetch('/api/settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await res.json();
+                    
+                    if (data.success) {
+                        showToast('Settings saved successfully!', 'success');
+                        loadSettings();
+                        applyTheme(formData);
+                        updateSystemName(formData);
+                    } else {
+                        showToast('Failed to save settings', 'error');
+                    }
+                } catch (err) {
+                    console.error('Error saving settings:', err);
+                    showToast('Error saving settings', 'error');
+                }
+            }
+
+            async function resetSettings() {
+                if (!confirm('Are you sure you want to reset all settings to default?')) return;
+                
+                try {
+                    const res = await fetch('/api/settings/reset', { method: 'POST', credentials: 'include' });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast('Settings reset to default', 'success');
+                        loadSettings();
+                    } else {
+                        showToast('Failed to reset settings', 'error');
+                    }
+                } catch (err) {
+                    console.error('Error resetting settings:', err);
+                    showToast('Error resetting settings', 'error');
+                }
+            }
+
+            function showToast(message, type) {
+                const existing = document.getElementById('settings-toast');
+                if (existing) existing.remove();
+                
+                const toast = document.createElement('div');
+                toast.id = 'settings-toast';
+                toast.textContent = message;
+                toast.style.cssText = `
+                    position: fixed;
+                    bottom: 24px;
+                    right: 24px;
+                    padding: 14px 24px;
+                    border-radius: 8px;
+                    background: ${type === 'success' ? '#4CAF50' : '#f44336'};
+                    color: white;
+                    font-size: 14px;
+                    z-index: 9999;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    animation: fadeInUp 0.3s ease;
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 3000);
+            }
+
+            document.getElementById('saveSettingsBtn')?.addEventListener('click', saveSettings);
+            document.getElementById('resetSettingsBtn')?.addEventListener('click', resetSettings);
+            
+            // Backup management
+            document.getElementById('createBackupBtn')?.addEventListener('click', async function() {
+                if (!confirm('Create a backup of the database now?')) return;
+                
+                this.disabled = true;
+                this.textContent = '⏳ Creating backup...';
+                
+                try {
+                    const response = await fetch('/api/backup/create', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        const sizeMB = (result.size / (1024 * 1024)).toFixed(2);
+                        showToast(`Backup created successfully: ${result.fileName} (${sizeMB} MB)`, 'success');
+                    } else {
+                        showToast(`Backup failed: ${result.message}`, 'error');
+                    }
+                } catch (err) {
+                    showToast(`Error creating backup: ${err.message}`, 'error');
+                } finally {
+                    this.disabled = false;
+                    this.textContent = '📦 Create Backup Now';
+                }
+            });
+            
+            document.getElementById('viewBackupsBtn')?.addEventListener('click', async function() {
+                try {
+                    const response = await fetch('/api/backup/list', { credentials: 'include' });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        if (result.backups.length === 0) {
+                            alert('No backups found.');
+                            return;
+                        }
+                        
+                        let message = `Found ${result.backups.length} backup(s):\n\n`;
+                        result.backups.forEach((backup, idx) => {
+                            const sizeMB = (backup.size / (1024 * 1024)).toFixed(2);
+                            const created = new Date(backup.created).toLocaleString();
+                            message += `${idx + 1}. ${backup.fileName}\n   Size: ${sizeMB} MB | Created: ${created}\n\n`;
+                        });
+                        
+                        alert(message);
+                        
+                        // Optionally download the latest backup
+                        if (confirm('Download the latest backup?')) {
+                            window.location.href = `/api/backup/download/${result.backups[0].fileName}`;
+                        }
+                    } else {
+                        alert(`Error: ${result.message}`);
+                    }
+                } catch (err) {
+                    alert(`Error fetching backups: ${err.message}`);
+                }
+            });
+
+            loadSettings();
+        })();
+    </script>
+</body>
+</html>

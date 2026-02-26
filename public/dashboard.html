@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="sap-logo-small">
+                    <svg width="40" height="40" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" fill="#0070F2"/>
+                        <path d="M40 20L50 35H30L40 20Z" fill="white"/>
+                        <path d="M25 45L40 60L55 45H25Z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>SAP System Portal</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userInfo">Welcome</span>
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark Theme">🌙</button>
+                <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-main-wrapper">
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/users"><span class="nav-icon">👥</span> Users</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/documents"><span class="nav-icon">📁</span> Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings"><span class="nav-icon">⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/reports"><span class="nav-icon">📈</span> Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/search"><span class="nav-icon">🔎</span> Search</a>
+                </li>
+                <li class="nav-item" id="sessionsNavItem" style="display:none;">
+                    <a href="/sessions"><span class="nav-icon">👁️</span> Sessions</a>
+                </li>
+                <li class="nav-item" id="decoyLoginsNavItem" style="display:none;">
+                    <a href="/decoy-logins"><span class="nav-icon">🚨</span> Decoy Logins</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="content-header">
+                <h2>Dashboard</h2>
+                <p class="breadcrumb">Home > Dashboard</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Active Users</h3>
+                        <p class="stat-value" id="statActiveUsers">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-info">
+                        <h3>Documents</h3>
+                        <p class="stat-value" id="statDocuments">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>Logins (24h)</h3>
+                        <p class="stat-value" id="statLogins24h">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <h3>Uptime</h3>
+                        <p class="stat-value" id="statUptime">0m</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-sections-grid">
+                <div class="section-card">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recentActivityList"></div>
+                </div>
+                
+                <div class="section-card">
+                    <h3>System Status</h3>
+                    <div class="status-list" id="systemStatusList">
+                        <div class="status-item">
+                            <span class="status-indicator online"></span>
+                            <div class="status-info">
+                                <strong>Server Status</strong>
+                                <span id="statusServer">Online</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-indicator online"></span>
+                            <div class="status-info">
+                                <strong>Database</strong>
+                                <span id="statusDb">Connected</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-indicator online"></span>
+                            <div class="status-info">
+                                <strong>Network</strong>
+                                <span id="statusNetwork">Stable</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-indicator online" id="storageIndicator"></span>
+                            <div class="status-info">
+                                <strong>Storage</strong>
+                                <span id="statusStorage">—</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-indicator online" id="memoryIndicator"></span>
+                            <div class="status-info">
+                                <strong>Memory</strong>
+                                <span id="statusMemory">—</span>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-indicator online" id="healthIndicator"></span>
+                            <div class="status-info">
+                                <strong>System Health</strong>
+                                <span id="statusHealth">Checking...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

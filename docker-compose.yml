@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: .
+    container_name: sap-backend
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    volumes:
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+      - ./backups:/app/backups
+    networks:
+      - sap-network
+
+volumes:
+  db_data:
+
+networks:
+  sap-network:
+    driver: bridge
